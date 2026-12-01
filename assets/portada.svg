@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a81d27"/>
+      <stop offset="100%" stop-color="#7a151d"/>
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.5" fill="white" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#dots)"/>
+  <g transform="translate(600, 350)" text-anchor="middle">
+    <text x="0" y="-60" font-family="Georgia, serif" font-size="72" font-weight="700" fill="white" opacity="0.95">Revista del Barrio</text>
+    <text x="0" y="20" font-family="system-ui, sans-serif" font-size="28" fill="white" opacity="0.85">Edición Diciembre 2026</text>
+    <g transform="translate(0, 100)">
+      <circle cx="-120" cy="0" r="30" fill="#c9962b" fill-opacity="0.2"/>
+      <text x="-120" y="10" font-size="40" fill="#c9962b">🥐</text>
+      <circle cx="0" cy="0" r="30" fill="#a81d27" fill-opacity="0.2"/>
+      <text x="0" y="10" font-size="40" fill="#a81d27">🥩</text>
+      <circle cx="120" cy="0" r="30" fill="#4a7c2e" fill-opacity="0.2"/>
+      <text x="120" y="10" font-size="40" fill="#4a7c2e">🥕</text>
+    </g>
+  </g>
+  <text x="600" y="750" font-family="system-ui, sans-serif" font-size="18" fill="white" fill-opacity="0.6" text-anchor="middle">Escaneá el QR o abrí el link desde WhatsApp</text>
+</svg>

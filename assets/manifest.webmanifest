@@ -1,0 +1,17 @@
+{
+  "name": "Revista del Barrio",
+  "short_name": "Revista Barrio",
+  "description": "Las mejores ofertas de los comercios de tu zona, en un solo lugar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7efe4",
+  "theme_color": "#a81d27",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

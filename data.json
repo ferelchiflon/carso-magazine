@@ -1,0 +1,21 @@
+{
+  "edicion": "2026-12",
+  "numero": "Nº 01",
+  "titulo": "Revista del Barrio · Diciembre 2026",
+  "descripcion": "Ofertas con código de ocho comercios de tu zona y un sorteo navideño.",
+  "imagenPortada": "",
+  "sorteoFecha": "2026-12-24",
+  "contactoWhatsapp": "5491100000000",
+  "carta": "Ocho comercios de la zona se juntaron para esta primera edición. Cada uno dejó una oferta, un código y un consejo útil. Elegí lo que te sirve, mostrá el código en el local y participá del sorteo.",
+  "categorias": ["Comida", "Hogar", "Servicios", "Variedades"],
+  "comercios": [
+    {"id":"corrales","nombre":"Carnicería Los Corrales","rubro":"Carnicería","categoria":"Comida","iniciales":"LC","destacado":true,"oferta":"Combo asado con 10% de descuento","detalle":"Fines de semana, hasta agotar stock.","codigo":"REVISTA-CORRALES","vence":"2026-12-31","whatsapp":null,"premio":"A definir","tip":"Sacá la carne de la heladera 30 minutos antes de cocinarla: se cocina más parejo."},
+    {"id":"evelyn","nombre":"Panadería Evelyn","rubro":"Panadería","categoria":"Comida","iniciales":"PE","oferta":"Pan dulce navideño con descuento","detalle":"Reservalo por WhatsApp.","codigo":"REVISTA-EVELYN","vence":"2026-12-23","whatsapp":null,"premio":"A definir","tip":"El pan dulce se conserva mejor envuelto, en un lugar fresco y seco."},
+    {"id":"familia","nombre":"Autoservicio La Familia","rubro":"Autoservicio","categoria":"Comida","iniciales":"LF","oferta":"5% de descuento en tu compra","detalle":"Una vez por cliente.","codigo":"REVISTA-FAMILIA","vence":"2026-12-31","whatsapp":null,"premio":"A definir","tip":"Armá la lista antes de salir: ahorrás tiempo y evitás compras de más."},
+    {"id":"leguizamon","nombre":"Verdulería Leguizamón","rubro":"Verdulería","categoria":"Comida","iniciales":"VL","oferta":"Cajón de fruta con 10% off","detalle":"Pedilo con un día de anticipación.","codigo":"REVISTA-LEGUIZAMON","vence":"2026-12-28","whatsapp":null,"premio":"A definir","tip":"Las frutas de estación son más ricas y más baratas."},
+    {"id":"mole","nombre":"Mole Barbería","rubro":"Barbería Studio","categoria":"Servicios","iniciales":"MB","oferta":"15% en corte + barba","detalle":"Con turno previo.","codigo":"REVISTA-MOLE","vence":"2026-12-30","whatsapp":null,"premio":"A definir","tip":"Reservá turno antes de las fiestas: son los días de más demanda."},
+    {"id":"aixalu","nombre":"Aixa & Lu","rubro":"Art de limpieza","categoria":"Hogar","iniciales":"AL","oferta":"2x1 en productos seleccionados","detalle":"Consultá cuáles en el local.","codigo":"REVISTA-AIXALU","vence":"2026-12-31","whatsapp":null,"premio":"A definir","tip":"Nunca mezcles lavandina con otros limpiadores."},
+    {"id":"carsoplac","nombre":"Carsoplac","rubro":"Construí tu realidad","categoria":"Hogar","iniciales":"CP","oferta":"10% de descuento en placas","detalle":"Válido en compras de contado.","codigo":"REVISTA-CARSOPLAC","vence":"2027-01-15","whatsapp":null,"premio":"A definir","tip":"Medí dos veces antes de comprar placas: un error de medida cuesta caro."},
+    {"id":"monitos","nombre":"Mis Tres Monitos","rubro":"Vende de todo","categoria":"Variedades","iniciales":"MM","oferta":"Regalo sorpresa desde $20.000","detalle":"Hasta agotar stock.","codigo":"REVISTA-MONITOS","vence":"2026-12-24","whatsapp":"5491137620290","premio":"A definir","tip":"Para regalos de último momento, preguntá por las opciones armadas."}
+  ]
+}
