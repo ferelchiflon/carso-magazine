@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="Ofertas con código de comercios de tu zona y un sorteo navideño.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Revista del Barrio · Diciembre 2026">
-<meta property="og:description" content="Ofertas con código de ocho comercios de tu zona y un sorteo navideño.">
+<meta property="og:title" content="CarsoPlac · Diciembre 2026">
+<meta property="og:description" content="Ofertas con código de comercios de tu zona y un sorteo navideño.">
 <meta property="og:image" content="https://tudominio.vercel.app/assets/portada.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="styles.css">
-<title>Revista del Barrio · Diciembre 2026</title>
+<title>CarsoPlac · Diciembre 2026</title>
 </head>
 <body>
 <a href="#ofertas" class="skip-link">Ir a las ofertas</a>
@@ -34,7 +34,7 @@
     <div class="brand">
       <div class="logo"><img src="logo.png" alt=""></div>
       <div class="brand-text">
-        <h1 class="titulo">CarsoPlac</h1>
+        <p class="titulo">CarsoPlac</p>
         <p class="lema">Construi tu Realidad</p>
       </div>
     </div>
@@ -58,7 +58,7 @@
         <dl class="stats">
           <div><dt id="st-com">8</dt><dd>comercios</dd></div>
           <div><dt id="st-of">8</dt><dd>ofertas con código</dd></div>
-          <div><dt id="st-dias">–</dt><dd>días para el sorteo</dd></div>
+          <div><dt id="st-dias">–</dt><dd id="st-dias-lbl">días para el sorteo</dd></div>
         </dl>
         <div class="mini-bars" aria-hidden="true">
           <span style="--h:42%"></span>
@@ -93,8 +93,13 @@
   <div class="sec-head reveal">
     <h2 id="t-of">Ofertas de la edición</h2>
     <div class="chips" id="chips" role="group" aria-label="Filtrar por rubro"></div>
+    <p class="filter-count" id="filter-count" aria-live="polite"></p>
   </div>
-  <div class="grid" id="pages"></div>
+  <noscript><p class="grid-status">Activá JavaScript para ver las ofertas y los códigos de esta edición.</p></noscript>
+  <div class="grid" id="pages" aria-live="polite">
+    <p class="grid-status loading-only" id="loading-msg">Cargando ofertas…</p>
+  </div>
+  <p class="grid-status" id="empty-filter" hidden>No hay ofertas en este rubro por ahora.</p>
 </section>
 
 <section class="sorteo reveal" aria-labelledby="t-so">
@@ -110,7 +115,7 @@
 </section>
 </main>
 
-<footer><p><span id="pie">Revista del Barrio</span><span id="pie-demo" hidden> · Muestra de diseño</span></p></footer>
+<footer><p><span id="pie">CarsoPlac</span><span id="pie-demo" hidden> · Muestra de diseño</span></p></footer>
 </div>
 <button type="button" class="btn-float" id="btn-top" aria-label="Volver arriba">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>

@@ -1,5 +1,5 @@
 /*
- * Revista del Barrio — generador de la imagen para compartir (Open Graph).
+ * CarsoPlac — generador de la imagen para compartir (Open Graph).
  *
  * Genera assets/portada.png (1200x630) con los colores de la marca.
  * El PNG queda commiteado: solo volvé a correrlo si cambia el diseño
@@ -21,24 +21,24 @@ const fs = require("fs");
 const EDICION = {
   numero: "Nº 01",
   mes: "Diciembre 2026",
-  titulo: "Revista del Barrio",
-  bajada: "Ofertas con código de comercios de tu zona",
+  titulo: "CarsoPlac",
+  bajada: "Red de Comercios · Ofertas con código de tu zona",
 };
 
 // --- Paleta de la marca ---
-const ROJO = "#C8102E";
-const CREMA = "#FFF4DC";
-const TEXTO = "#3B1F14";
-const TENUE = "#8A6A58";
+const ROJO = "#B81D24";
+const ROJO_OSCURO = "#8E141A";
+const BLANCO = "#FFFFFF";
+const CARBON = "#141414";
 
 const W = 1200;
 const H = 630;
 
-// Texturas: líneas finas como allusion a rayas de papel / serigrafia
+// Texturas: líneas finas como alusión a rayas de papel / serigrafía
 function textura() {
   let out = "";
   for (let x = 0; x < W; x += 14) {
-    out += `<rect x="${x}" y="0" width="1" height="${H}" fill="${CREMA}" fill-opacity="0.05"/>`;
+    out += `<rect x="${x}" y="0" width="1" height="${H}" fill="${BLANCO}" fill-opacity="0.06"/>`;
   }
   return out;
 }
@@ -48,7 +48,7 @@ const svg = `
   <defs>
     <linearGradient id="fondo" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${ROJO}"/>
-      <stop offset="100%" stop-color="#9E0C24"/>
+      <stop offset="100%" stop-color="${ROJO_OSCURO}"/>
     </linearGradient>
   </defs>
 
@@ -56,24 +56,24 @@ const svg = `
   ${textura()}
 
   <!-- Marco -->
-  <rect x="40" y="40" width="${W - 80}" height="${H - 80}" fill="none" stroke="${CREMA}" stroke-opacity="0.35" stroke-width="1"/>
+  <rect x="40" y="40" width="${W - 80}" height="${H - 80}" fill="none" stroke="${BLANCO}" stroke-opacity="0.35" stroke-width="2"/>
 
   <!-- Franja superior: número y mes -->
-  <text x="90" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="6" fill="${CREMA}" fill-opacity="0.9">${EDICION.numero.toUpperCase()} &#183; ${EDICION.mes.toUpperCase()}</text>
-  <line x1="90" y1="158" x2="${W - 90}" y2="158" stroke="${CREMA}" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="90" y="132" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="6" fill="${BLANCO}" fill-opacity="0.92">${EDICION.numero.toUpperCase()} &#183; ${EDICION.mes.toUpperCase()}</text>
+  <line x1="90" y1="158" x2="${W - 90}" y2="158" stroke="${BLANCO}" stroke-opacity="0.35" stroke-width="2"/>
 
   <!-- Título -->
-  <text x="90" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="bold" fill="${CREMA}" letter-spacing="-2">${EDICION.titulo}</text>
+  <text x="90" y="300" font-family="Inter, Arial, sans-serif" font-size="108" font-weight="900" fill="${BLANCO}" letter-spacing="-2">${EDICION.titulo.toUpperCase()}</text>
 
   <!-- Bajada -->
-  <text x="90" y="378" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="${CREMA}" fill-opacity="0.92">${EDICION.bajada}</text>
+  <text x="90" y="378" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="600" fill="${BLANCO}" fill-opacity="0.92">${EDICION.bajada}</text>
 
-  <!-- Pie: chamada a la acción -->
-  <text x="90" y="490" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="${CREMA}" fill-opacity="0.8">Mostrá el código en el local y participá del sorteo</text>
+  <!-- Pie: llamada a la acción -->
+  <text x="90" y="490" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="500" fill="${BLANCO}" fill-opacity="0.85">Mostrá el código en el local y participá del sorteo</text>
 
   <!-- Bloque decorativo inferior -->
-  <rect x="90" y="522" width="132" height="6" fill="${CREMA}" fill-opacity="0.75"/>
-  <text x="90" y="566" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="3" fill="${CREMA}" fill-opacity="0.65">REVISTA DEL BARRIO</text>
+  <rect x="90" y="522" width="132" height="6" fill="${CARBON}"/>
+  <text x="90" y="566" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3" fill="${BLANCO}" fill-opacity="0.8">CARSOPLAC · CONSTRUI TU REALIDAD</text>
 </svg>`;
 
 const salida = path.join(__dirname, "..", "assets", "portada.png");

@@ -1,4 +1,4 @@
-/* Revista del Barrio — estilo neo-brutalista, mobile first */
+/* CarsoPlac — estilo neo-brutalista, mobile first */
 :root {
   color-scheme: light;
   --bg: #FFFFFF;
@@ -104,6 +104,10 @@ h1, h2, h3 {
 
 [hidden] {
   display: none !important;
+}
+
+html:not(.js) .loading-only {
+  display: none;
 }
 
 /* Cabecera */
@@ -287,10 +291,19 @@ h1, h2, h3 {
   border-radius: var(--radius);
   padding: 10px 6px;
   text-align: center;
+  display: grid;
+  align-content: center;
 }
 
 .stats dt {
   font: 900 clamp(1.4rem, 4vw, 2rem)/1 var(--font-display);
+}
+
+.stats dt.is-text {
+  font-size: clamp(0.75rem, 2.3vw, 0.92rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
 }
 
 .stats dd {
@@ -515,6 +528,26 @@ h1, h2, h3 {
   box-shadow: var(--shadow);
 }
 
+.filter-count {
+  margin: 0;
+  font: 700 0.8rem/1.3 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.grid-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 20px;
+  background: var(--surface-soft);
+  border: var(--border);
+  border-radius: var(--radius);
+  font: 700 0.95rem/1.4 var(--font-mono);
+  color: var(--ink);
+  text-align: center;
+}
+
 /* Tarjetas de comercios */
 .grid {
   display: grid;
@@ -531,6 +564,7 @@ h1, h2, h3 {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  scroll-margin-top: calc(var(--top) + 24px);
   transition: transform var(--t) ease-out, box-shadow var(--t) ease-out;
 }
 
@@ -553,6 +587,34 @@ h1, h2, h3 {
 
 .card.wide:hover {
   box-shadow: 7px 7px 0 var(--accent-2);
+}
+
+.card.expired {
+  opacity: 0.62;
+  filter: grayscale(0.5);
+  box-shadow: 3px 3px 0 var(--silver);
+}
+
+.card.expired:hover {
+  transform: none;
+  box-shadow: 3px 3px 0 var(--silver);
+}
+
+.card.expired .code {
+  border-style: solid;
+  border-color: var(--silver);
+  background: var(--surface-soft);
+}
+
+.card.expired .code code {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.card:target,
+.card.is-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent), 8px 8px 0 var(--ink);
 }
 
 .head {
@@ -681,6 +743,30 @@ h1, h2, h3 {
   text-transform: uppercase;
 }
 
+.meta-info {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface-smoke);
+  border-left: 3px solid var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink);
+  display: grid;
+  gap: 4px;
+}
+
+.card:nth-child(even) .meta-info,
+.card.wide .meta-info {
+  background: var(--surface);
+}
+
+.meta-info b {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
 .actions {
   display: flex;
   gap: 8px;
@@ -688,9 +774,14 @@ h1, h2, h3 {
   margin-top: auto;
 }
 
+.actions .btn {
+  font-size: 0.84rem;
+  padding: 9px 14px;
+}
+
 .mstats {
   font: 700 0.78rem/1.2 var(--font-mono);
-  color: var(--ink);
+  color: var(--muted);
   margin: 0;
 }
 

@@ -59,8 +59,9 @@ Todo lo editable está en `data.json`. Para una edición nueva, cambiá los camp
 | `sorteoFormUrl` | Link al Google Form del sorteo. **Vacío = sorteo deshabilitado.** | `""` |
 | `datosDeEjemplo` | `true` muestra la franja y las etiquetas "Ejemplo". `false` las oculta. | `true` |
 | `contactoWhatsapp` | WhatsApp del botón "¿Tenés un comercio?". Solo números con código de país. | `"5491100000000"` (relleno) |
-| `pie` | Texto del pie de página. | `"Revista del Barrio"` |
+| `pie` | Texto del pie de página. | `"CarsoPlac"` |
 | `urlPublica` | URL pública del sitio. Se usa como base para las metaetiquetas OG. | — |
+| `statsEndpoint` | URL `/exec` de Google Apps Script para registrar vistas, copias, contactos y compartidos en Google Sheets. | `""` |
 
 ### Cada comercio
 
@@ -84,6 +85,7 @@ Todo lo editable está en `data.json`. Para una edición nueva, cambiá los camp
 ```
 
 - `logo` es opcional: si falta o queda vacío, se muestran las `iniciales`.
+- `direccion`, `horario` y `maps` son opcionales: si se cargan, muestran dirección, horario y el botón "Cómo llegar" a Google Maps.
 - `whatsapp` en `null` muestra "WhatsApp próximamente".
 - `categoria` tiene que coincidir con uno de los valores de `categorias` (si no, el filtro no lo encuentra).
 - `vence` va en formato `YYYY-MM-DD`. De ahí sale el cartel "Quedan N días" / "Vence hoy".
@@ -217,15 +219,22 @@ Requisitos: URL **absoluta** (no sirve una ruta relativa), imagen **PNG o JPG** 
 
 ---
 
-## Vista comerciantes (contadores locales)
+## Vista comerciantes y estadísticas reales (Google Sheets)
 
-Agregá `?comerciante=1` a la URL para ver los contadores de clics a WhatsApp y de copias de código:
+Agregá `?comerciante=1` a la URL para ver los contadores de vistas, clics a WhatsApp y copias de código por comercio:
 
 ```
 https://tudominio.com/?comerciante=1
 ```
 
-Los datos se guardan en el `localStorage` del navegador del visitante (clave `rb_{edicion}_{id}`). Sirven como demo; para producción real, conectá el hook `inc()` de `app.js` a Google Apps Script / Airtable / un backend propio.
+Por defecto se guarda un respaldo local en `localStorage` (clave `rb_{edicion}_{id}`). Para medir estadísticas reales de todos los visitantes:
+
+1. Creá una hoja en Google Sheets y abrí **Extensiones → Apps Script**.
+2. Pegá el código de `tools/apps-script.gs`.
+3. Publicá como **Aplicación web** (*Ejecutar como: Yo*, *Acceso: Cualquier persona*).
+4. Copiá la URL terminada en `/exec` y pegala en `"statsEndpoint"` dentro de `data.json`.
+
+Con eso, cada vista de tarjeta (una vez por sesión), copia de código, clic a WhatsApp y compartido se guarda en la hoja **Eventos** y se totaliza en **Resumen**, y `?comerciante=1` lee esos totales reales automáticamente.
 
 ---
 
