@@ -1,0 +1,12 @@
+{
+  "name": "revista-del-barrio-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Herramientas de diseño para Revista del Barrio",
+  "scripts": {
+    "portada": "node generar-portada.js"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}

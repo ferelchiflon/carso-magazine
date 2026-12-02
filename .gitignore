@@ -1,0 +1,6 @@
+# Dependencias de las herramientas de diseño (no se publican)
+tools/node_modules/
+tools/package-lock.json
+
+# Sistema
+.DS_Store

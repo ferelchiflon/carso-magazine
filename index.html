@@ -3,35 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="#E6E4DF">
 <meta name="description" content="Ofertas con código de comercios de tu zona y un sorteo navideño.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Revista del Barrio · Diciembre 2026">
 <meta property="og:description" content="Ofertas con código de ocho comercios de tu zona y un sorteo navideño.">
+<meta property="og:image" content="https://tudominio.vercel.app/assets/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tudominio.vercel.app/">
+<meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23fff' font-family='Georgia'%3ER%3C/text%3E%3C/svg%3E">
+<meta name="twitter:image" content="https://tudominio.vercel.app/assets/portada.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='900' text-anchor='middle' fill='%23D4F03A' font-family='sans-serif'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="styles.css">
 <title>Revista del Barrio · Diciembre 2026</title>
 </head>
 <body>
 <a href="#ofertas" class="skip-link">Ir a las ofertas</a>
+
+<div id="demo-banner" hidden>Demostración: las ofertas y códigos son de ejemplo</div>
+
 <div class="wrap">
 
 <header class="cover">
-  <p class="eyebrow"><span id="numero">Nº 01</span> · Diciembre 2026</p>
-  <h1>Revista<br>del Barrio</h1>
-  <p class="lead" id="carta"></p>
-  <div class="cta-row">
-    <a class="btn btn-dark" href="#ofertas">Ver las ofertas</a>
-    <button class="btn btn-ghost" id="btn-share" type="button">Compartir con un vecino</button>
+  <div class="topbar">
+    <p class="eyebrow"><span id="numero">Nº 01</span> · Diciembre 2026</p>
   </div>
-  <dl class="stats">
-    <div><dt id="st-com">8</dt><dd>comercios</dd></div>
-    <div><dt id="st-of">8</dt><dd>ofertas con código</dd></div>
-    <div><dt id="st-dias">–</dt><dd>días para el sorteo</dd></div>
-  </dl>
+  <div class="cover-grid">
+    <div class="cover-main">
+      <h1>Revista<br>del <span class="hl">Barrio</span></h1>
+      <p class="lead" id="carta"></p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="#ofertas">Ver las ofertas</a>
+        <button class="btn btn-ghost" id="btn-share" type="button">Compartir con un vecino</button>
+      </div>
+    </div>
+    <div class="cover-side">
+      <svg class="spark" width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true" focusable="false">
+        <path d="M42 2L50.5 31.5L80 42L50.5 52.5L42 82L33.5 52.5L4 42L33.5 31.5L42 2Z" fill="currentColor" stroke="#0A0A0A" stroke-width="3" stroke-linejoin="miter"/>
+      </svg>
+      <div class="panel-card">
+        <p class="panel-title">Edición en números</p>
+        <dl class="stats">
+          <div><dt id="st-com">8</dt><dd>comercios</dd></div>
+          <div><dt id="st-of">8</dt><dd>ofertas con código</dd></div>
+          <div><dt id="st-dias">–</dt><dd>días para el sorteo</dd></div>
+        </dl>
+        <div class="mini-bars" aria-hidden="true">
+          <span style="--h:42%"></span>
+          <span style="--h:76%"></span>
+          <span style="--h:58%"></span>
+          <span style="--h:94%"></span>
+          <span style="--h:68%"></span>
+          <span style="--h:100%"></span>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>OFERTAS · CÓDIGOS · SORTEO · COMERCIOS DEL BARRIO · </span>
+    <span>OFERTAS · CÓDIGOS · SORTEO · COMERCIOS DEL BARRIO · </span>
+    <span>OFERTAS · CÓDIGOS · SORTEO · COMERCIOS DEL BARRIO · </span>
+    <span>OFERTAS · CÓDIGOS · SORTEO · COMERCIOS DEL BARRIO · </span>
+  </div>
+</div>
+
+<main>
 <section class="steps" aria-label="Cómo usar la revista">
   <div class="reveal"><span>01</span><h2>Elegí</h2><p>Mirá las ofertas y filtrá por rubro.</p></div>
   <div class="reveal"><span>02</span><h2>Copiá</h2><p>Cada comercio tiene su código.</p></div>
@@ -49,13 +93,7 @@
 <section class="sorteo reveal" aria-labelledby="t-so">
   <h2 id="t-so">Sorteo navideño</h2>
   <p>Cada comercio sortea un premio. Dejá tus datos y participás por todos.</p>
-  <form id="sorteo-form" novalidate>
-    <div class="fg"><label for="sorteo-nombre">Nombre</label><input id="sorteo-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required></div>
-    <div class="fg"><label for="sorteo-whatsapp">WhatsApp (código de área, sin +)</label><input id="sorteo-whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="1123456789" required></div>
-    <div class="fg"><label for="sorteo-comercio">Comercio donde comprás</label><select id="sorteo-comercio" name="comercio" required><option value="">Elegí un comercio</option></select></div>
-    <button class="btn btn-dark" type="submit">Quiero participar</button>
-    <p id="sorteo-msg" class="form-msg" aria-live="polite"></p>
-  </form>
+  <div id="sorteo-cta"></div>
 </section>
 
 <section class="biz reveal" aria-labelledby="t-biz">
@@ -63,8 +101,9 @@
   <p>Salí en la próxima edición: armamos tu oferta, tu código y te mostramos cuántas personas la vieron.</p>
   <a class="btn btn-dark" id="biz-wa" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
 </section>
+</main>
 
-<footer><p>Revista del Barrio · Muestra de diseño</p></footer>
+<footer><p><span id="pie">Revista del Barrio</span><span id="pie-demo" hidden> · Muestra de diseño</span></p></footer>
 </div>
 <button type="button" class="btn-float" id="btn-top" aria-label="Volver arriba">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>

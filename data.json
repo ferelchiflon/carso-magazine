@@ -3,9 +3,12 @@
   "numero": "Nº 01",
   "titulo": "Revista del Barrio · Diciembre 2026",
   "descripcion": "Ofertas con código de ocho comercios de tu zona y un sorteo navideño.",
-  "imagenPortada": "",
   "sorteoFecha": "2026-12-24",
   "contactoWhatsapp": "5491100000000",
+  "sorteoFormUrl": "",
+  "datosDeEjemplo": true,
+  "pie": "Revista del Barrio",
+  "urlPublica": "https://tudominio.vercel.app",
   "carta": "Ocho comercios de la zona se juntaron para esta primera edición. Cada uno dejó una oferta, un código y un consejo útil. Elegí lo que te sirve, mostrá el código en el local y participá del sorteo.",
   "categorias": ["Comida", "Hogar", "Servicios", "Variedades"],
   "comercios": [

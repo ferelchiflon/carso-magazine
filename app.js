@@ -19,13 +19,13 @@ const sk = (ed, id) => `rb_${ed}_${id}`;
 function inc(ed, id, tipo) { try { const k = sk(ed, id), d = JSON.parse(localStorage.getItem(k) || "{}"); d[tipo] = (d[tipo] || 0) + 1; localStorage.setItem(k, JSON.stringify(d)); } catch (_) {} }
 function stats(ed, id) { try { return JSON.parse(localStorage.getItem(sk(ed, id)) || "{}"); } catch (_) { return {}; } }
 
-function card(c, i, ed, vista) {
+function card(c, i, ed, vista, ejemplo) {
   const v = vence(c.vence), s = stats(ed, c.id);
   const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`Hola, vi tu oferta en la Revista del Barrio, código ${c.codigo}`)}` : null;
   const mono = c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy">` : esc(c.iniciales);
   return `<article class="card reveal cat-${esc(c.categoria)}${c.destacado ? " wide" : ""}" id="${esc(c.id)}" data-cat="${esc(c.categoria)}" style="--i:${i % 4}">
     <div class="head"><div class="mono" aria-hidden="true">${mono}</div><div><h3>${esc(c.nombre)}</h3><p>${esc(c.rubro)}</p></div></div>
-    <div class="tags">${c.destacado ? '<span class="tag star">Destacado</span>' : ""}<span class="tag ${v.c}">${v.t}</span></div>
+    <div class="tags">${c.destacado ? '<span class="tag star">Destacado</span>' : ""}${ejemplo ? '<span class="tag ejemplo">Ejemplo</span>' : ""}<span class="tag ${v.c}">${v.t}</span></div>
     <p class="oferta">${esc(c.oferta)}</p><p class="detalle">${esc(c.detalle)}</p>
     <div class="code"><code>${esc(c.codigo)}</code><button class="btn btn-dark" type="button" data-copy="${esc(c.codigo)}" data-id="${esc(c.id)}" aria-label="Copiar código ${esc(c.codigo)}">Copiar</button></div>
     ${c.tip ? `<p class="tip"><b>Consejo:</b> ${esc(c.tip)}</p>` : ""}
@@ -71,16 +71,34 @@ function initTop() {
   b.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 }
 
-function initSorteo() {
-  const f = $("#sorteo-form"), m = $("#sorteo-msg");
-  f.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const d = new FormData(f), n = (d.get("nombre") || "").trim(), w = (d.get("whatsapp") || "").trim();
-    if (!n || !d.get("comercio")) { m.textContent = "Completá todos los campos."; m.className = "form-msg error"; return; }
-    if (!/^\d{10,11}$/.test(w)) { m.textContent = "WhatsApp inválido. Usá solo números, ej: 1123456789."; m.className = "form-msg error"; return; }
-    // TODO: POST a Google Sheets (Apps Script) con n, w y comercio
-    m.textContent = `Gracias, ${n}. Ya estás participando.`; m.className = "form-msg success"; f.reset();
-  });
+// Sorteo: el formulario vive en Google Forms. Acá solo mostramos el CTA.
+function initSorteo(url) {
+  const box = $("#sorteo-cta");
+  if (!box) return;
+  const consentimiento = "Al participar aceptás que te contactemos por WhatsApp por este sorteo y por novedades de la revista. No compartimos tus datos con terceros.";
+  if (url && url.trim()) {
+    box.className = "sorteo-cta";
+    box.innerHTML = `<a class="btn btn-dark" href="${esc(url)}" target="_blank" rel="noopener">Quiero participar</a><p class="sorteo-consent">${consentimiento}</p>`;
+  } else {
+    box.className = "sorteo-cta sorteo-pending";
+    box.innerHTML = `<p class="sorteo-consent">El sorteo se habilita pronto.</p><button class="btn btn-dark off" type="button" disabled aria-disabled="true">Quiero participar</button>`;
+  }
+}
+
+// Contacto para comercios: si el número es de relleno, se deshabilita.
+function initContacto(tel) {
+  const a = $("#biz-wa");
+  if (!a) return;
+  const relleno = "5491100000000";
+  const val = (tel || "").trim();
+  if (!val || val === relleno) {
+    a.classList.add("off");
+    a.setAttribute("aria-disabled", "true");
+    a.removeAttribute("href");
+    a.textContent = "Contacto próximamente";
+    return;
+  }
+  a.href = `https://wa.me/${val}?text=${encodeURIComponent("Hola, quiero salir en la próxima edición de la Revista del Barrio")}`;
 }
 
 async function init() {
@@ -90,6 +108,7 @@ async function init() {
     const data = await res.json(), ed = data.edicion || "ed";
     const list = [...(data.comercios || [])].sort((a, b) => !!b.destacado - !!a.destacado);
     const vista = new URLSearchParams(location.search).has("comerciante");
+    const ejemplo = data.datosDeEjemplo === true;
 
     document.title = data.titulo || document.title;
     $("#numero").textContent = data.numero || "";
@@ -97,11 +116,18 @@ async function init() {
     $("#st-com").textContent = list.length; $("#st-of").textContent = list.length;
     const d = data.sorteoFecha ? daysTo(data.sorteoFecha) : null;
     $("#st-dias").textContent = d !== null && d >= 0 ? d : "–";
-    $("#biz-wa").href = `https://wa.me/${data.contactoWhatsapp}?text=${encodeURIComponent("Hola, quiero salir en la próxima edición de la Revista del Barrio")}`;
 
-    $("#pages").innerHTML = list.map((c, i) => card(c, i, ed, vista)).join("");
-    $("#sorteo-comercio").innerHTML = '<option value="">Elegí un comercio</option>' + list.map((c) => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join("");
-    initChips(data.categorias || []); initCopy(ed); initShare(data.titulo); initTop(); initSorteo(); initReveal();
+    // Franja y etiquetas de "ejemplo" (solo con datos de ejemplo)
+    if (ejemplo) { const b = $("#demo-banner"); if (b) b.hidden = false; }
+
+    // Pie de página
+    const pie = $("#pie"); if (pie) pie.textContent = data.pie || "Revista del Barrio";
+    const pieDemo = $("#pie-demo"); if (pieDemo) pieDemo.hidden = !ejemplo;
+
+    initContacto(data.contactoWhatsapp);
+
+    $("#pages").innerHTML = list.map((c, i) => card(c, i, ed, vista, ejemplo)).join("");
+    initChips(data.categorias || []); initCopy(ed); initShare(data.titulo); initTop(); initSorteo(data.sorteoFormUrl); initReveal();
   } catch (err) {
     console.error(err);
     $("#pages").innerHTML = '<p class="detalle">No se pudieron cargar las ofertas. Recargá la página.</p>';

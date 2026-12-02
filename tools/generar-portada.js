@@ -1,0 +1,91 @@
+/*
+ * Revista del Barrio — generador de la imagen para compartir (Open Graph).
+ *
+ * Genera assets/portada.png (1200x630) con los colores de la marca.
+ * El PNG queda commiteado: solo volvé a correrlo si cambia el diseño
+ * o los datos de la edición.
+ *
+ * Uso:
+ *   cd tools
+ *   npm install
+ *   npm run portada
+ *
+ * Para cambiar el texto de la edición, editá EDICION más abajo.
+ */
+
+const sharp = require("sharp");
+const path = require("path");
+const fs = require("fs");
+
+// --- Datos de la edición ---
+const EDICION = {
+  numero: "Nº 01",
+  mes: "Diciembre 2026",
+  titulo: "Revista del Barrio",
+  bajada: "Ofertas con código de comercios de tu zona",
+};
+
+// --- Paleta de la marca ---
+const ROJO = "#C8102E";
+const CREMA = "#FFF4DC";
+const TEXTO = "#3B1F14";
+const TENUE = "#8A6A58";
+
+const W = 1200;
+const H = 630;
+
+// Texturas: líneas finas como allusion a rayas de papel / serigrafia
+function textura() {
+  let out = "";
+  for (let x = 0; x < W; x += 14) {
+    out += `<rect x="${x}" y="0" width="1" height="${H}" fill="${CREMA}" fill-opacity="0.05"/>`;
+  }
+  return out;
+}
+
+const svg = `
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <linearGradient id="fondo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${ROJO}"/>
+      <stop offset="100%" stop-color="#9E0C24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="${W}" height="${H}" fill="url(#fondo)"/>
+  ${textura()}
+
+  <!-- Marco -->
+  <rect x="40" y="40" width="${W - 80}" height="${H - 80}" fill="none" stroke="${CREMA}" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Franja superior: número y mes -->
+  <text x="90" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="6" fill="${CREMA}" fill-opacity="0.9">${EDICION.numero.toUpperCase()} &#183; ${EDICION.mes.toUpperCase()}</text>
+  <line x1="90" y1="158" x2="${W - 90}" y2="158" stroke="${CREMA}" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Título -->
+  <text x="90" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="bold" fill="${CREMA}" letter-spacing="-2">${EDICION.titulo}</text>
+
+  <!-- Bajada -->
+  <text x="90" y="378" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="${CREMA}" fill-opacity="0.92">${EDICION.bajada}</text>
+
+  <!-- Pie: chamada a la acción -->
+  <text x="90" y="490" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="${CREMA}" fill-opacity="0.8">Mostrá el código en el local y participá del sorteo</text>
+
+  <!-- Bloque decorativo inferior -->
+  <rect x="90" y="522" width="132" height="6" fill="${CREMA}" fill-opacity="0.75"/>
+  <text x="90" y="566" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="3" fill="${CREMA}" fill-opacity="0.65">REVISTA DEL BARRIO</text>
+</svg>`;
+
+const salida = path.join(__dirname, "..", "assets", "portada.png");
+
+sharp(Buffer.from(svg))
+  .png({ compressionLevel: 9, quality: 90 })
+  .toFile(salida)
+  .then((info) => {
+    console.log(`Portada generada: ${salida}`);
+    console.log(`Tamaño: ${info.width}x${info.height} px — ${(info.size / 1024).toFixed(1)} KB`);
+  })
+  .catch((err) => {
+    console.error("No se pudo generar la portada:", err.message);
+    process.exit(1);
+  });
