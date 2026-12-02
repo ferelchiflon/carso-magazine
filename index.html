@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Crect y='27' width='32' height='5' fill='%23B81D24'/%3E%3Ctext x='16' y='21' font-size='17' font-weight='900' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="styles.css">
 <title>CarsoPlac · Diciembre 2026</title>
 </head>
@@ -32,7 +32,7 @@
 <header class="cover">
   <div class="topbar">
     <div class="brand">
-      <div class="logo"><img src="logo.png" alt=""></div>
+      <div class="logo"><img src="logo.png" alt="" width="516" height="527"></div>
       <div class="brand-text">
         <p class="titulo">CarsoPlac</p>
         <p class="lema">Construi tu Realidad</p>
@@ -60,13 +60,9 @@
           <div><dt id="st-of">8</dt><dd>ofertas con código</dd></div>
           <div><dt id="st-dias">–</dt><dd id="st-dias-lbl">días para el sorteo</dd></div>
         </dl>
-        <div class="mini-bars" aria-hidden="true">
-          <span style="--h:42%"></span>
-          <span style="--h:76%"></span>
-          <span style="--h:58%"></span>
-          <span style="--h:94%"></span>
-          <span style="--h:68%"></span>
-          <span style="--h:100%"></span>
+        <div class="bars-box">
+          <p class="bars-title">Ofertas por rubro</p>
+          <ul class="mini-bars" id="mini-bars" aria-label="Ofertas por rubro"></ul>
         </div>
       </div>
     </div>
@@ -115,8 +111,13 @@
 </section>
 </main>
 
-<footer><p><span id="pie">CarsoPlac</span><span id="pie-demo" hidden> · Muestra de diseño</span></p></footer>
+<footer>
+  <p class="foot-brand"><span id="pie">CarsoPlac</span><span id="pie-demo" hidden> · Muestra de diseño</span></p>
+  <p class="foot-meta" id="foot-vigencia"></p>
+  <p class="foot-meta" id="foot-contacto"></p>
+</footer>
 </div>
+<p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
 <button type="button" class="btn-float" id="btn-top" aria-label="Volver arriba">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
 <script src="app.js"></script>

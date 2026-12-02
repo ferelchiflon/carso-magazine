@@ -80,7 +80,7 @@ function card(c, i, ed, vista, ejemplo) {
   const v = vence(c.vence), s = localStats(ed, c.id);
   const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`Hola, vi tu oferta en CarsoPlac, código ${c.codigo}`)}` : null;
   const mapsUrl = safeUrl(c.maps) || (c.direccion && c.maps !== false ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion)}` : null);
-  const mono = c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy">` : esc(c.iniciales);
+  const mono = c.logo ? `<img src="${esc(c.logo)}" alt="" width="50" height="50" loading="lazy">` : esc(c.iniciales);
   const metaRows = [
     c.direccion ? `<span><b>Dirección:</b> ${esc(c.direccion)}</span>` : "",
     c.horario ? `<span><b>Horario:</b> ${esc(c.horario)}</span>` : "",
@@ -100,17 +100,49 @@ function card(c, i, ed, vista, ejemplo) {
   </article>`;
 }
 
-function flashBtn(b, msg, orig) {
+function announce(msg) {
+  const el = $("#live-status");
+  if (!el) return;
+  el.textContent = "";
+  setTimeout(() => { el.textContent = msg; }, 30);
+}
+
+function selectCode(btn) {
+  const codeEl = btn.closest(".code")?.querySelector("code");
+  if (!codeEl) return;
+  const range = document.createRange();
+  range.selectNodeContents(codeEl);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+function flashBtn(b, msg, orig, ariaTemp) {
+  const ariaOrig = b.getAttribute("aria-label");
   b.textContent = msg;
+  if (ariaTemp) b.setAttribute("aria-label", ariaTemp);
   b.classList.add("ok");
-  setTimeout(() => { b.textContent = orig; b.classList.remove("ok"); }, 1800);
+  setTimeout(() => {
+    b.textContent = orig;
+    if (ariaOrig) b.setAttribute("aria-label", ariaOrig);
+    b.classList.remove("ok");
+  }, 1800);
 }
 
 function initActions(ed) {
   $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (_) { b.textContent = "Anotalo"; return; }
+    const code = b.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch (_) {
+      selectCode(b);
+      flashBtn(b, "Seleccionado", "Copiar", `Código ${code} seleccionado para copiar manualmente`);
+      announce(`No se pudo copiar automáticamente. El código ${code} quedó seleccionado para copiarlo manualmente.`);
+      return;
+    }
     inc(ed, b.dataset.id, "copy");
-    flashBtn(b, "Copiado", "Copiar");
+    flashBtn(b, "Copiado", "Copiar", `Código ${code} copiado`);
+    announce(`Código ${code} copiado al portapapeles`);
   }));
   $$("[data-wa]").forEach((a) => a.addEventListener("click", () => inc(ed, a.dataset.wa, "wa")));
   $$("[data-link]").forEach((b) => b.addEventListener("click", async () => {
@@ -124,7 +156,8 @@ function initActions(ed) {
         return;
       }
       await navigator.clipboard.writeText(url.href);
-      flashBtn(b, "Link copiado", "Compartir");
+      flashBtn(b, "Link copiado", "Compartir", `Link de ${b.dataset.name} copiado`);
+      announce(`Link de ${b.dataset.name} copiado al portapapeles`);
     } catch (_) {}
   }));
 }
@@ -193,9 +226,18 @@ function initReveal() {
 }
 
 function initShare(titulo) {
-  $("#btn-share").addEventListener("click", async () => {
+  const b = $("#btn-share");
+  if (!b) return;
+  b.addEventListener("click", async () => {
     const data = { title: titulo, text: "Mirá las ofertas de CarsoPlac", url: location.href };
-    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("#btn-share").textContent = "Link copiado"; } } catch (_) {}
+    try {
+      if (navigator.share) await navigator.share(data);
+      else {
+        await navigator.clipboard.writeText(location.href);
+        flashBtn(b, "Link copiado", "Compartir con un vecino");
+        announce("Link de la edición copiado al portapapeles");
+      }
+    } catch (_) {}
   });
 }
 
@@ -205,27 +247,46 @@ function initTop() {
   b.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 }
 
+function renderBars(list, categorias) {
+  const box = $("#mini-bars");
+  if (!box) return;
+  const cats = (categorias && categorias.length) ? categorias : [...new Set(list.map((c) => c.categoria).filter(Boolean))];
+  if (!cats.length) return;
+  const counts = cats.map((cat) => list.filter((c) => c.categoria === cat).length);
+  const max = Math.max(1, ...counts);
+  box.innerHTML = cats.map((cat, idx) => {
+    const n = counts[idx];
+    const h = n > 0 ? Math.max(16, Math.round((n / max) * 100)) : 0;
+    return `<li class="bar-item" title="${esc(cat)}: ${n}"><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--h:${h}%"></span></span><span class="bar-val">${n}</span><span class="bar-lbl">${esc(cat)}</span></li>`;
+  }).join("");
+}
+
 // Sorteo: el formulario vive en Google Forms. Acá solo mostramos el CTA.
-function initSorteo(url) {
+function initSorteo(url, basesUrl) {
   const box = $("#sorteo-cta");
   if (!box) return;
   const consentimiento = "Al participar aceptás que te contactemos por WhatsApp por este sorteo y por novedades de la revista. No compartimos tus datos con terceros.";
+  const basesHref = (basesUrl || "bases.html").trim();
+  const ext = /^https?:\/\//i.test(basesHref) ? ' target="_blank" rel="noopener"' : "";
+  const basesHtml = basesHref ? `<a class="sorteo-bases" href="${esc(basesHref)}"${ext}>Ver bases y condiciones del sorteo</a>` : "";
+
   if (url && url.trim()) {
     box.className = "sorteo-cta";
-    box.innerHTML = `<a class="btn btn-dark" href="${esc(url)}" target="_blank" rel="noopener">Quiero participar</a><p class="sorteo-consent">${consentimiento}</p>`;
+    box.innerHTML = `<a class="btn btn-dark" href="${esc(url)}" target="_blank" rel="noopener">Quiero participar</a><p class="sorteo-consent">${consentimiento}</p>${basesHtml}`;
   } else {
     box.className = "sorteo-cta sorteo-pending";
-    box.innerHTML = `<p class="sorteo-consent">El sorteo se habilita pronto.</p><button class="btn btn-dark off" type="button" disabled aria-disabled="true">Quiero participar</button>`;
+    box.innerHTML = `<p class="sorteo-consent">El sorteo se habilita pronto.</p><button class="btn btn-dark off" type="button" disabled aria-disabled="true">Quiero participar</button>${basesHtml}`;
   }
 }
 
 // Contacto para comercios: si el número es de relleno, se deshabilita.
+const TEL_RELLENO = "5491100000000";
+
 function initContacto(tel) {
   const a = $("#biz-wa");
   if (!a) return;
-  const relleno = "5491100000000";
   const val = (tel || "").trim();
-  if (!val || val === relleno) {
+  if (!val || val === TEL_RELLENO) {
     a.classList.add("off");
     a.setAttribute("aria-disabled", "true");
     a.removeAttribute("href");
@@ -233,6 +294,41 @@ function initContacto(tel) {
     return;
   }
   a.href = `https://wa.me/${val}?text=${encodeURIComponent("Hola, quiero salir en la próxima edición de CarsoPlac")}`;
+}
+
+function initFooter(data, list) {
+  const pie = $("#pie");
+  if (pie) pie.textContent = data.pie || "CarsoPlac";
+  const pieDemo = $("#pie-demo");
+  if (pieDemo) pieDemo.hidden = data.datosDeEjemplo !== true;
+
+  const vigEl = $("#foot-vigencia");
+  if (vigEl) {
+    if (data.vigencia) {
+      vigEl.textContent = data.vigencia;
+    } else {
+      const fechas = list.map((c) => c.vence).filter(Boolean).sort();
+      const ult = fechas[fechas.length - 1];
+      vigEl.textContent = ult ? `Vigencia de la edición: ofertas válidas hasta el ${fmt(ult)}.` : "";
+    }
+  }
+
+  const conEl = $("#foot-contacto");
+  if (conEl) {
+    const org = esc(data.contactoOrganizador || data.pie || "CarsoPlac");
+    const tel = (data.contactoWhatsapp || "").trim();
+    const email = (data.contactoEmail || "").trim();
+    const canales = [];
+    if (tel && tel !== TEL_RELLENO) {
+      canales.push(`<a href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener">WhatsApp</a>`);
+    }
+    if (email) {
+      canales.push(`<a href="mailto:${esc(email)}">${esc(email)}</a>`);
+    }
+    conEl.innerHTML = canales.length
+      ? `Organiza ${org} · Contacto: ${canales.join(" · ")}`
+      : `Organiza ${org} · Contacto del organizador próximamente`;
+  }
 }
 
 function sortComercios(items) {
@@ -279,10 +375,8 @@ async function init() {
     // Franja y etiquetas de "ejemplo" (solo con datos de ejemplo)
     if (ejemplo) { const b = $("#demo-banner"); if (b) b.hidden = false; }
 
-    // Pie de página
-    const pie = $("#pie"); if (pie) pie.textContent = data.pie || "CarsoPlac";
-    const pieDemo = $("#pie-demo"); if (pieDemo) pieDemo.hidden = !ejemplo;
-
+    renderBars(list, data.categorias);
+    initFooter(data, list);
     initContacto(data.contactoWhatsapp);
 
     $("#pages").innerHTML = list.map((c, i) => card(c, i, ed, vista, ejemplo)).join("");
@@ -290,7 +384,7 @@ async function init() {
     initActions(ed);
     initShare(data.titulo);
     initTop();
-    initSorteo(data.sorteoFormUrl);
+    initSorteo(data.sorteoFormUrl, data.sorteoBasesUrl);
     initReveal();
     initViews(ed);
     focusHashCard();
