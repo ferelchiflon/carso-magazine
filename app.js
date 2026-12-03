@@ -93,6 +93,7 @@ function card(c, i, ed, vista, ejemplo) {
     <div class="code"><code>${esc(c.codigo)}</code>${v.expired
       ? '<button class="btn btn-dark off" type="button" disabled aria-disabled="true">Vencida</button>'
       : `<button class="btn btn-dark" type="button" data-copy="${esc(c.codigo)}" data-id="${esc(c.id)}" aria-label="Copiar código ${esc(c.codigo)}">Copiar</button>`}</div>
+    ${c.nota ? `<p class="nota"><b>Transparencia:</b> ${esc(c.nota)}</p>` : ""}
     ${c.tip ? `<p class="tip"><b>Consejo:</b> ${esc(c.tip)}</p>` : ""}
     ${metaRows ? `<div class="meta-info">${metaRows}</div>` : ""}
     <div class="actions">${wa ? `<a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener" data-wa="${esc(c.id)}">Escribir por WhatsApp</a>` : '<span class="btn btn-ghost off">WhatsApp próximamente</span>'}${mapsUrl ? `<a class="btn btn-ghost" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Cómo llegar</a>` : ""}<button class="btn btn-ghost" type="button" data-link="${esc(c.id)}" data-name="${esc(c.nombre)}" aria-label="Compartir oferta de ${esc(c.nombre)}">Compartir</button></div>
@@ -354,6 +355,8 @@ async function init() {
 
     document.title = data.titulo || document.title;
     $("#numero").textContent = data.numero || "";
+    const periodoEl = $("#periodo");
+    if (periodoEl && data.periodo) periodoEl.textContent = data.periodo;
     $("#carta").textContent = data.carta || "";
     $("#st-com").textContent = list.length; $("#st-of").textContent = list.length;
     const d = data.sorteoFecha ? daysTo(data.sorteoFecha) : null;

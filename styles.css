@@ -799,6 +799,28 @@ html:not(.js) .loading-only {
   text-transform: uppercase;
 }
 
+.nota {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border-left: 3px solid var(--accent);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.nota b {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.card:nth-child(even) .nota,
+.card.wide .nota {
+  background: var(--surface);
+}
+
 .meta-info {
   margin: 0;
   padding: 10px 12px;

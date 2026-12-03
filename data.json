@@ -1,6 +1,7 @@
 {
   "edicion": "2026-12",
   "numero": "Nº 01",
+  "periodo": "Diciembre 2026",
   "titulo": "CarsoPlac · Diciembre 2026",
   "descripcion": "Ofertas con código de comercios de tu zona y un sorteo navideño.",
   "sorteoFecha": "2026-12-24",
@@ -12,6 +13,7 @@
   "statsEndpoint": "",
   "datosDeEjemplo": true,
   "pie": "CarsoPlac",
+  "vigencia": "Ofertas vigentes hasta el 15/01/2027 · Sorteo: 24/12/2026",
   "urlPublica": "https://tudominio.vercel.app",
   "carta": "Ocho comercios de la zona se juntaron para esta primera edición. Cada uno dejó una oferta, un código y un consejo útil. Elegí lo que te sirve, mostrá el código en el local y participá del sorteo.",
   "categorias": ["Comida", "Hogar", "Servicios", "Variedades"],
@@ -21,8 +23,8 @@
     {"id":"familia","nombre":"Autoservicio La Familia","rubro":"Autoservicio","categoria":"Comida","iniciales":"LF","oferta":"5% de descuento en tu compra","detalle":"Una vez por cliente.","codigo":"REVISTA-FAMILIA","vence":"2026-12-31","whatsapp":null,"premio":"A definir","tip":"Armá la lista antes de salir: ahorrás tiempo y evitás compras de más."},
     {"id":"leguizamon","nombre":"Verdulería Leguizamón","rubro":"Verdulería","categoria":"Comida","iniciales":"VL","oferta":"Cajón de fruta con 10% off","detalle":"Pedilo con un día de anticipación.","codigo":"REVISTA-LEGUIZAMON","vence":"2026-12-28","whatsapp":null,"premio":"A definir","tip":"Las frutas de estación son más ricas y más baratas."},
     {"id":"mole","nombre":"Mole Barbería","rubro":"Barbería Studio","categoria":"Servicios","iniciales":"MB","oferta":"15% en corte + barba","detalle":"Con turno previo.","codigo":"REVISTA-MOLE","vence":"2026-12-30","whatsapp":null,"premio":"A definir","tip":"Reservá turno antes de las fiestas: son los días de más demanda."},
-    {"id":"aixalu","nombre":"Aixa & Lu","rubro":"Art de limpieza","categoria":"Hogar","iniciales":"AL","oferta":"2x1 en productos seleccionados","detalle":"Consultá cuáles en el local.","codigo":"REVISTA-AIXALU","vence":"2026-12-31","whatsapp":null,"premio":"A definir","tip":"Nunca mezcles lavandina con otros limpiadores."},
-    {"id":"carsoplac","nombre":"Carsoplac","rubro":"Construí tu realidad","categoria":"Hogar","iniciales":"CP","oferta":"10% de descuento en placas","detalle":"Válido en compras de contado.","codigo":"REVISTA-CARSOPLAC","vence":"2027-01-15","whatsapp":null,"premio":"A definir","tip":"Medí dos veces antes de comprar placas: un error de medida cuesta caro."},
-    {"id":"monitos","nombre":"Mis Tres Monitos","rubro":"Vende de todo","categoria":"Variedades","iniciales":"MM","oferta":"Regalo sorpresa desde $20.000","detalle":"Hasta agotar stock.","codigo":"REVISTA-MONITOS","vence":"2026-12-24","whatsapp":"5491137620290","premio":"A definir","tip":"Para regalos de último momento, preguntá por las opciones armadas."}
+    {"id":"aixalu","nombre":"Aixa & Lu","rubro":"Artículos de limpieza","categoria":"Hogar","iniciales":"AL","oferta":"2x1 en productos seleccionados","detalle":"Consultá cuáles en el local.","codigo":"REVISTA-AIXALU","vence":"2026-12-31","whatsapp":null,"premio":"A definir","tip":"Nunca mezcles lavandina con otros limpiadores."},
+    {"id":"carsoplac","nombre":"CarsoPlac","rubro":"Materiales de construcción","categoria":"Hogar","iniciales":"CP","oferta":"10% de descuento en placas","detalle":"Válido en compras de contado.","codigo":"REVISTA-CARSOPLAC","vence":"2027-01-15","whatsapp":null,"premio":"A definir","nota":"CarsoPlac organiza esta revista y también participa como comercio.","tip":"Medí dos veces antes de comprar placas: un error de medida cuesta caro."},
+    {"id":"monitos","nombre":"Mis Tres Monitos","rubro":"Regalos y variedades","categoria":"Variedades","iniciales":"MM","oferta":"Regalo sorpresa desde $20.000","detalle":"Hasta agotar stock.","codigo":"REVISTA-MONITOS","vence":"2026-12-24","whatsapp":"5491137620290","premio":"A definir","tip":"Para regalos de último momento, preguntá por las opciones armadas."}
   ]
 }

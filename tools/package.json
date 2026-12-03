@@ -1,8 +1,8 @@
 {
-  "name": "revista-del-barrio-tools",
+  "name": "carsoplac-tools",
   "version": "1.0.0",
   "private": true,
-  "description": "Herramientas de diseño para Revista del Barrio",
+  "description": "Herramientas de diseño para CarsoPlac",
   "scripts": {
     "portada": "node generar-portada.js"
   },

@@ -11,7 +11,7 @@
   <rect width="1200" height="800" fill="url(#bg)"/>
   <rect width="1200" height="800" fill="url(#dots)"/>
   <g transform="translate(600, 350)" text-anchor="middle">
-    <text x="0" y="-60" font-family="Georgia, serif" font-size="72" font-weight="700" fill="white" opacity="0.95">Revista del Barrio</text>
+    <text x="0" y="-60" font-family="Georgia, serif" font-size="72" font-weight="700" fill="white" opacity="0.95">CarsoPlac</text>
     <text x="0" y="20" font-family="system-ui, sans-serif" font-size="28" fill="white" opacity="0.85">Edición Diciembre 2026</text>
     <g transform="translate(0, 100)">
       <circle cx="-120" cy="0" r="30" fill="#c9962b" fill-opacity="0.2"/>

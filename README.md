@@ -1,7 +1,7 @@
-# Revista del Barrio
+# CarsoPlac · Red de Comercios
 
-Revista digital para comercios barriales de Argentina. Mobile-first, sin dependencias, sin build.
-HTML, CSS y JS puros.
+Revista digital de ofertas con código para comercios de Argentina. Mobile-first, sin frameworks y sin build.
+HTML, CSS y JS puros. Única dependencia externa: la fuente **Inter** de Google Fonts (con `preconnect` y `display=swap`).
 
 ---
 
@@ -10,14 +10,18 @@ HTML, CSS y JS puros.
 ```
 .
 ├── index.html          # Página principal (incluye los meta tags de Open Graph)
+├── bases.html          # Bases y condiciones del sorteo
+├── logo.png            # Logo de CarsoPlac (cabecera)
 ├── styles.css          # Estilos: variables, tema claro cálido, impresión
 ├── app.js              # Lógica: fetch data.json, render, filtros, WhatsApp, copy, sorteo
-├── data.json           # Datos de la edición (comercios, ofertas, códigos, textos)
+├── data.json           # Datos de la edición (periodo, comercios, ofertas, códigos, textos)
 ├── assets/
 │   ├── portada.png     # Imagen 1200x630 para compartir (Open Graph)
+│   ├── portada.svg     # Borrador anterior de la portada (no se usa en el sitio)
 │   └── ...             # Logos de comercios (opcional)
-└── tools/              # Utilidades de diseño (no se publican en el sitio)
+└── tools/              # Utilidades de diseño y estadísticas (no se publican en el sitio)
     ├── generar-portada.js
+    ├── apps-script.gs  # Backend opcional de estadísticas en Google Sheets
     └── package.json
 ```
 
@@ -31,13 +35,15 @@ Todo lo editable está en `data.json`. Para una edición nueva, cambiá los camp
 {
   "edicion": "2027-01",
   "numero": "Nº 02",
-  "titulo": "Revista del Barrio · Enero 2027",
+  "periodo": "Enero 2027",
+  "titulo": "CarsoPlac · Enero 2027",
   "descripcion": "Ofertas con código de comercios de tu zona y un sorteo.",
   "sorteoFecha": "2027-01-31",
   "sorteoFormUrl": "",
   "datosDeEjemplo": true,
   "contactoWhatsapp": "5491100000000",
-  "pie": "Revista del Barrio",
+  "pie": "CarsoPlac",
+  "vigencia": "Ofertas vigentes hasta el 31/01/2027 · Sorteo: 31/01/2027",
   "urlPublica": "https://tudominio.vercel.app",
   "carta": "Texto de bienvenida de la edición.",
   "categorias": ["Comida", "Hogar", "Servicios", "Variedades"],
@@ -51,7 +57,8 @@ Todo lo editable está en `data.json`. Para una edición nueva, cambiá los camp
 |---|---|---|
 | `edicion` | Identificador de la edición. Se usa en las claves de los contadores locales. | — |
 | `numero` | Número de edición que se muestra en la portada. | — |
-| `titulo` | Título de la pestaña y `og:title` (lo actualiza el JS). | — |
+| `periodo` | Periodo visible de la edición (ej. `"Diciembre 2026"`). El JS lo escribe junto al número en la portada; si falta, queda el texto del HTML. | Texto del HTML |
+| `titulo` | Título de la pestaña del navegador (`document.title`, lo actualiza el JS). Las metas OG van fijas en `index.html`. | — |
 | `descripcion` | Bajada de la edición. | — |
 | `carta` | Texto introductorio de la portada. | — |
 | `categorias` | Filtros por rubro que aparecen arriba de las ofertas. | — |
@@ -60,7 +67,8 @@ Todo lo editable está en `data.json`. Para una edición nueva, cambiá los camp
 | `datosDeEjemplo` | `true` muestra la franja y las etiquetas "Ejemplo". `false` las oculta. | `true` |
 | `contactoWhatsapp` | WhatsApp del botón "¿Tenés un comercio?". Solo números con código de país. | `"5491100000000"` (relleno) |
 | `pie` | Texto del pie de página. | `"CarsoPlac"` |
-| `urlPublica` | URL pública del sitio. Se usa como base para las metaetiquetas OG. | — |
+| `vigencia` | Texto de vigencia del pie (ofertas y sorteo). Si falta, se calcula solo con el `vence` más lejano de los comercios. | Automático |
+| `urlPublica` | URL canónica del sitio. **No la lee el JS**: es la referencia para escribir a mano `og:url`, `og:image` y `twitter:image` en `index.html` (ver "Imagen para compartir"). | — |
 | `statsEndpoint` | URL `/exec` de Google Apps Script para registrar vistas, copias, contactos y compartidos en Google Sheets. | `""` |
 
 ### Cada comercio
@@ -80,11 +88,13 @@ Todo lo editable está en `data.json`. Para una edición nueva, cambiá los camp
   "vence": "2026-12-23",
   "whatsapp": "5491100000000",
   "premio": "A definir",
+  "nota": "Aclaración de transparencia (opcional).",
   "tip": "El pan dulce se conserva mejor envuelto, en un lugar fresco y seco."
 }
 ```
 
 - `logo` es opcional: si falta o queda vacío, se muestran las `iniciales`.
+- `nota` es opcional: si se carga, se muestra como aclaración "Transparencia" en la tarjeta. Se usa en CarsoPlac para aclarar que organiza la revista y también participa como comercio.
 - `direccion`, `horario` y `maps` son opcionales: si se cargan, muestran dirección, horario y el botón "Cómo llegar" a Google Maps.
 - `whatsapp` en `null` muestra "WhatsApp próximamente".
 - `categoria` tiene que coincidir con uno de los valores de `categorias` (si no, el filtro no lo encuentra).
@@ -117,7 +127,7 @@ Mientras `datosDeEjemplo` sea `true`, la revista deja claro que es una demostrac
 
 ## Cómo crear el Google Form del sorteo
 
-El sitio no guarda datos ni tiene backend: la participación se collecta en un Google Form externo. El sitio solo muestra un botón que abre el formulario en una pestaña nueva.
+El sitio no guarda datos ni tiene backend: la participación se recibe en un Google Form externo. El sitio solo muestra un botón que abre el formulario en una pestaña nueva.
 
 ### 1. Crear el formulario
 
@@ -164,19 +174,25 @@ El botón "Consultar por WhatsApp" usa el campo `contactoWhatsapp` de `data.json
 
 - Solo números, con código de país y sin `+` ni espacios (ej: `5491112345678`).
 - Si el valor está **vacío** o es el número de relleno `5491100000000`, el botón queda deshabilitado y muestra "Contacto próximamente".
-- Con un número válido, abre WhatsApp con el mensaje "Hola, quiero salir en la próxima edición de la Revista del Barrio" ya escrito.
+- Con un número válido, abre WhatsApp con el mensaje "Hola, quiero salir en la próxima edición de CarsoPlac" ya escrito.
 
 ---
 
 ## Pie de página
 
-El pie sale del campo `pie` de `data.json` (por defecto, "Revista del Barrio").
+El pie sale del campo `pie` de `data.json` (por defecto, "CarsoPlac").
 
 ```json
-"pie": "Revista del Barrio"
+"pie": "CarsoPlac"
 ```
 
 La frase " · Muestra de diseño" se agrega automáticamente **solo** cuando `datosDeEjemplo` es `true`. Con datos reales desaparece sola.
+
+La línea de vigencia sale del campo `vigencia` de `data.json`; si no está, se calcula sola con el `vence` más lejano de los comercios ("ofertas válidas hasta el…"). En la edición actual la oferta de CarsoPlac vence el **15/01/2027**, después del sorteo (**24/12/2026**), así que el texto explícito menciona ambas fechas para evitar confusiones:
+
+```json
+"vigencia": "Ofertas vigentes hasta el 15/01/2027 · Sorteo: 24/12/2026"
+```
 
 ---
 
@@ -194,7 +210,7 @@ npm install
 npm run portada
 ```
 
-Para cambiar el número de edición o el mes, editá la constante `EDICION` en `tools/generar-portada.js` y volvé a correr el script.
+El script toma `numero` y `periodo` de `data.json` automáticamente. Para cambiar el resto del texto o el diseño, editá la constante `EDICION` en `tools/generar-portada.js` y volvé a correrlo.
 
 ### Metaetiquetas en `index.html`
 
@@ -209,13 +225,17 @@ Las metaetiquetas OG están escritas **a mano en `index.html`**, no en el JSON. 
 <meta name="twitter:image" content="https://tudominio.vercel.app/assets/portada.png">
 ```
 
-**Cuando cambies de dominio, actualizá estas cuatro URLs en `index.html`** por la nueva. También actualizá `urlPublica` en `data.json` para que quede consistente.
+**Cuando cambies de dominio, actualizá estas tres URLs en `index.html`** por la nueva, usando como referencia `urlPublica` de `data.json` (actualizala también para que quede consistente). `urlPublica` no se lee desde el código: es el valor de referencia para mantener sincronizadas las metas.
 
 Requisitos: URL **absoluta** (no sirve una ruta relativa), imagen **PNG o JPG** (los scrapers no aceptan SVG), y tamaño de 1200×630.
 
-### Título y descripción
+### Título, descripción y periodo
 
-`og:title` y `og:description` tienen que coincidir con el `<title>` y el `<meta name="description">` de la misma página. El JS actualiza `og:title` y `og:description` con los valores de `data.json` cuando carga, pero conviene que en el HTML estén ya correctos para el caso de que alguien comparta la página antes de que termine de cargar.
+`og:title`, `og:description`, `og:image`, `og:url` y `twitter:image` van **fijos en el HTML**: los scrapers de WhatsApp y otras redes no ejecutan JavaScript, así que cualquier actualización por JS no tendría efecto para ellos. El JS **no toca ninguna meta `og:*` ni `twitter:*`**: solo actualiza `document.title` (la pestaña del navegador) con el campo `titulo` de `data.json`.
+
+Conviene que `og:title` coincida con el `<title>` y que `og:description` coincida con el `<meta name="description">` de la misma página.
+
+El **periodo** de la edición ("Diciembre 2026") se gestiona desde el campo `periodo` de `data.json`: al cargar, el JS lo escribe en la portada junto al número de edición. Para la edición 02 no hace falta tocar el HTML visible; solo hay que actualizar a mano `<title>` y `og:title` si querés que la pestaña inicial y las vistas previas de WhatsApp muestren el nuevo periodo (son estáticos por lo explicado arriba).
 
 ---
 
@@ -262,9 +282,9 @@ Subí `index.html`, `styles.css`, `app.js`, `data.json` y la carpeta `assets/`. 
 
 - HTML semántico, `lang="es"`, labels en los controles, foco visible
 - Contraste suficiente en el tema claro, áreas táctiles de 46px o más
-- `loading="lazy"` en los logos, fuentes del sistema (sin descargas de webfonts)
+- `loading="lazy"` en los logos; fuente Inter desde Google Fonts con `preconnect` y `display=swap`
 - `prefers-reduced-motion` respetado
-- Sin dependencias externas ni build
+- Sin frameworks ni build; única dependencia externa: Google Fonts (Inter)
 - Hoja de estilos `@media print` para imprimir tarjetas
 
 ---
